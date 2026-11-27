@@ -18,3 +18,4 @@ playwright-report/
 
 # bản sao làm việc tạm của các agent
 .claude/worktrees/
+.vercel
