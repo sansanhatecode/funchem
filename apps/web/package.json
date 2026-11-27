@@ -13,6 +13,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@funchem/api": "workspace:*",
     "@funchem/api-client": "workspace:*",
     "@funchem/chem-ui": "workspace:*",
     "@funchem/content": "workspace:*",

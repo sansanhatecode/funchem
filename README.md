@@ -114,12 +114,42 @@ Mỗi phân tử và phản ứng phải gắn với một cảnh ngoài đời 
 
 ## Deploy
 
+Có hai cách. Cách 1 không tốn tiền và không cần tên miền.
+
+### Cách 1: một nơi duy nhất (Vercel + Neon)
+
+API chạy chung với web dưới đường dẫn `/backend` (file `apps/web/src/app/backend/[[...path]]/route.ts`), nên web và API cùng origin và cookie đăng nhập dùng được ngay trên địa chỉ `*.vercel.app`.
+
+1. **Database:** tạo project trên Neon, lấy connection string loại pooled, rồi chạy migration một lần từ máy:
+   ```sh
+   DATABASE_URL='postgres://...' pnpm --filter @funchem/db db:migrate
+   ```
+2. **Web + API:** tạo project trên Vercel từ repo này, Root Directory là `apps/web` (`apps/web/vercel.json` đã khai lệnh build). Đặt biến môi trường:
+
+   | Biến                  | Giá trị                                                                 |
+   | --------------------- | ----------------------------------------------------------------------- |
+   | `NEXT_PUBLIC_API_URL` | `/backend`                                                              |
+   | `DATABASE_URL`        | connection string pooled của Neon                                       |
+   | `BETTER_AUTH_SECRET`  | chuỗi ngẫu nhiên, tạo bằng `openssl rand -base64 32`                    |
+   | `RESEND_API_KEY`      | API key của Resend (bắt buộc ở production, xem ghi chú về email)        |
+   | `EMAIL_FROM`          | địa chỉ gửi mà Resend cho phép, ví dụ `FunChem <onboarding@resend.dev>` |
+
+   `API_URL`, `WEB_URL` và `NEXT_PUBLIC_SITE_URL` không cần đặt: mặc định lấy địa chỉ production do Vercel cấp. Đặt `NEXT_PUBLIC_SITE_URL` khi dùng tên miền riêng.
+
+Ghi chú:
+
+- **Email OTP khi chưa có tên miền:** Resend chỉ cho gửi tới email của chính chủ tài khoản Resend cho tới khi xác minh một tên miền. Người khác vẫn học được với tư cách khách; muốn họ đăng nhập thì bật Google (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `NEXT_PUBLIC_AUTH_GOOGLE=1`, redirect URI là `https://<địa chỉ web>/api/auth/callback/google`).
+- **Chỉ địa chỉ production chính đăng nhập được.** Bản preview của Vercel có địa chỉ khác nên bị chặn ở bước kiểm tra origin.
+- `COOKIE_DOMAIN` để trống.
+
+### Cách 2: API là máy chủ riêng (Fly.io)
+
 - **Database:** Neon. Đặt `DATABASE_URL`, chạy `pnpm db:migrate`.
 - **API:** Fly.io, từ gốc repo:
   ```sh
   fly deploy --config apps/api/fly.toml --dockerfile apps/api/Dockerfile .
   fly secrets set DATABASE_URL=... BETTER_AUTH_SECRET=... API_URL=https://api.<domain> WEB_URL=https://<domain> COOKIE_DOMAIN=<domain>
   ```
-- **Web:** Vercel, root directory `apps/web`, đặt `NEXT_PUBLIC_API_URL` và `NEXT_PUBLIC_SITE_URL=https://<domain>` (dùng cho canonical, sitemap và ảnh xem trước khi chia sẻ link).
+- **Web:** Vercel, root directory `apps/web`, đặt `NEXT_PUBLIC_API_URL=https://api.<domain>` và `NEXT_PUBLIC_SITE_URL=https://<domain>` (dùng cho canonical, sitemap và ảnh xem trước khi chia sẻ link). Không đặt `DATABASE_URL` ở web.
 
-Web và API nên cùng domain gốc (ví dụ `funchem.vn` và `api.funchem.vn`) để cookie đăng nhập dùng chung được.
+Web và API phải cùng domain gốc (ví dụ `funchem.vn` và `api.funchem.vn`) để cookie đăng nhập dùng chung được.

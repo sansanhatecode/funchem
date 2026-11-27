@@ -32,6 +32,10 @@
   "exports": {
     "./app": {
       "types": "./dist/app.d.ts"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js"
     }
   }
 }

@@ -1,6 +1,6 @@
 /**
  * URL công khai của web, dùng cho canonical, sitemap, robots và ảnh xem trước khi chia sẻ link.
- * Chỉ dùng ở server. Thứ tự ưu tiên: NEXT_PUBLIC_SITE_URL, domain production do Vercel cấp, localhost.
+ * Chỉ đúng ở server (trình duyệt không thấy biến của Vercel). Thứ tự ưu tiên: NEXT_PUBLIC_SITE_URL, domain production do Vercel cấp, localhost.
  */
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ??
