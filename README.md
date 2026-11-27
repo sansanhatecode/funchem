@@ -109,7 +109,7 @@ Mỗi phân tử và phản ứng phải gắn với một cảnh ngoài đời 
 
 - Khách ẩn danh: vào `/learn` là có phiên, tiến độ lưu server ngay.
 - Email + mã OTP 6 số, không mật khẩu.
-- Google và Apple: bật khi đặt `GOOGLE_CLIENT_ID` / `APPLE_CLIENT_ID` ở API và `NEXT_PUBLIC_AUTH_GOOGLE=1` / `NEXT_PUBLIC_AUTH_APPLE=1` ở web.
+- Google và Apple: bật khi đặt `GOOGLE_CLIENT_ID` / `APPLE_CLIENT_ID` ở API và `NEXT_PUBLIC_AUTH_GOOGLE=1` / `NEXT_PUBLIC_AUTH_APPLE=1` ở web. Khi đã bật một trong hai, đặt `NEXT_PUBLIC_AUTH_EMAIL=0` ở web để ẩn ô đăng nhập bằng email.
 - Khi khách đăng ký, toàn bộ tiến độ được chuyển sang tài khoản thật.
 
 ## Deploy

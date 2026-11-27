@@ -14,3 +14,8 @@ export const API_URL = rawApiUrl.startsWith('/')
 
 export const AUTH_GOOGLE = process.env.NEXT_PUBLIC_AUTH_GOOGLE === '1'
 export const AUTH_APPLE = process.env.NEXT_PUBLIC_AUTH_APPLE === '1'
+/**
+ * Đăng nhập bằng mã gửi qua email. Đặt NEXT_PUBLIC_AUTH_EMAIL=0 để ẩn (ví dụ khi chưa có tên miền
+ * gửi thư); nếu không bật Google hay Apple thì vẫn hiện, để luôn còn một cách đăng nhập.
+ */
+export const AUTH_EMAIL = process.env.NEXT_PUBLIC_AUTH_EMAIL !== '0' || !(AUTH_GOOGLE || AUTH_APPLE)
