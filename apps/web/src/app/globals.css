@@ -328,7 +328,7 @@ body {
   }
 }
 .marquee-track {
-  animation: marquee 60s linear infinite;
+  animation: marquee 400s linear infinite;
 }
 .marquee:hover .marquee-track {
   animation-play-state: paused;
